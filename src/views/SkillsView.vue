@@ -187,14 +187,15 @@ code {
   margin-top: 0.85rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-elevated);
+  border-left: 2px solid var(--signal);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
   color: var(--text-secondary);
   font-size: 0.92rem;
 }
 
 .notice a {
-  color: var(--primary);
+  color: var(--signal);
   font-weight: 600;
 }
 
@@ -235,8 +236,8 @@ code {
 }
 
 .category-item.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--signal-soft);
+  color: var(--signal);
 }
 
 .cat-name {

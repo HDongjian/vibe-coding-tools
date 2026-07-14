@@ -5,10 +5,10 @@ import { RouterLink, useRoute } from 'vue-router'
 const route = useRoute()
 
 const items = [
-  { to: '/', label: '首页', match: (path: string) => path === '/' },
-  { to: '/tools', label: '工具', match: (path: string) => path.startsWith('/tools') },
-  { to: '/skills', label: 'Skills', match: (path: string) => path.startsWith('/skills') },
-  { to: '/prompts', label: 'Prompt', match: (path: string) => path.startsWith('/prompts') },
+  { to: '/', label: 'home', match: (path: string) => path === '/' },
+  { to: '/tools', label: 'tools', match: (path: string) => path.startsWith('/tools') },
+  { to: '/skills', label: 'skills', match: (path: string) => path.startsWith('/skills') },
+  { to: '/prompts', label: 'prompts', match: (path: string) => path.startsWith('/prompts') },
 ]
 
 const path = computed(() => route.path)
@@ -45,13 +45,15 @@ const path = computed(() => route.path)
 .item {
   display: grid;
   place-items: center;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
 }
 
 .item.active {
-  color: var(--primary);
+  color: var(--signal);
 }
 
 @media (min-width: 900px) {

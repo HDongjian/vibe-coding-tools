@@ -213,8 +213,8 @@ watch(
 }
 
 .tab.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--signal-soft);
+  color: var(--signal);
   border-color: transparent;
 }
 
@@ -243,8 +243,8 @@ watch(
 }
 
 .doc-chip.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--signal-soft);
+  color: var(--signal);
   border-color: transparent;
 }
 

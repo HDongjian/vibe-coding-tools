@@ -8,10 +8,10 @@ const router = useRouter()
 const query = ref(typeof route.query.q === 'string' ? route.query.q : '')
 
 const links = [
-  { to: '/', label: '首页', match: (path: string) => path === '/' },
-  { to: '/tools', label: '工具', match: (path: string) => path.startsWith('/tools') },
-  { to: '/skills', label: 'Skills', match: (path: string) => path.startsWith('/skills') },
-  { to: '/prompts', label: 'Prompt', match: (path: string) => path.startsWith('/prompts') },
+  { to: '/', label: 'home', match: (path: string) => path === '/' },
+  { to: '/tools', label: 'tools', match: (path: string) => path.startsWith('/tools') },
+  { to: '/skills', label: 'skills', match: (path: string) => path.startsWith('/skills') },
+  { to: '/prompts', label: 'prompts', match: (path: string) => path.startsWith('/prompts') },
 ]
 
 const currentPath = computed(() => route.path)
@@ -26,10 +26,10 @@ function onSearch() {
   <header class="header">
     <div class="container header-inner">
       <RouterLink class="brand" to="/">
-        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
         <span class="brand-text">
           <strong>Vibe Coding Tools</strong>
-          <small>程序员的 AI 工具导航中心</small>
+          <small>dev toolkit / ai workflow</small>
         </span>
       </RouterLink>
 
@@ -47,19 +47,20 @@ function onSearch() {
 
       <form class="search desktop-only" @submit.prevent="onSearch">
         <label class="sr-only" for="global-search">搜索</label>
+        <span class="search-prefix" aria-hidden="true">/</span>
         <input
           id="global-search"
           v-model="query"
           class="input"
           type="search"
-          placeholder="搜索工具 / Skills / Prompt"
+          placeholder="search tools · skills · prompts"
         />
-        <button class="btn" type="submit">搜索</button>
+        <button class="btn" type="submit">run</button>
       </form>
 
       <div class="header-actions">
         <RouterLink class="btn btn-ghost mobile-search" to="/search" aria-label="打开搜索">
-          搜索
+          search
         </RouterLink>
         <ThemeToggle />
       </div>
@@ -72,8 +73,8 @@ function onSearch() {
   position: sticky;
   top: 0;
   z-index: 20;
-  backdrop-filter: blur(12px);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
   border-bottom: 1px solid var(--border);
   min-height: var(--header-h);
 }
@@ -93,15 +94,19 @@ function onSearch() {
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, var(--primary), var(--accent));
-  color: #fff;
-  font-weight: 700;
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--signal) 45%, var(--border));
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
   flex-shrink: 0;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 12%, transparent);
 }
 
 .brand-text {
@@ -111,6 +116,7 @@ function onSearch() {
 }
 
 .brand-text strong {
+  font-family: var(--display);
   font-size: 0.98rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -120,7 +126,8 @@ function onSearch() {
 
 .brand-text small {
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  font-family: var(--mono);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -128,30 +135,48 @@ function onSearch() {
 
 .nav {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.2rem;
   margin-left: 0.5rem;
 }
 
 .nav-link {
-  padding: 0.45rem 0.7rem;
-  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 7px;
   color: var(--text-secondary);
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.82rem;
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--primary);
-  background: var(--primary-soft);
+  color: var(--signal);
+  background: var(--signal-soft);
 }
 
 .search {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin-left: auto;
   flex: 1;
-  max-width: 420px;
+  max-width: 440px;
+  align-items: center;
+  position: relative;
+}
+
+.search-prefix {
+  position: absolute;
+  left: 0.75rem;
+  z-index: 1;
+  color: var(--signal);
+  font-family: var(--mono);
+  pointer-events: none;
+}
+
+.search .input {
+  padding-left: 1.55rem;
 }
 
 .header-actions {
