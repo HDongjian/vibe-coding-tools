@@ -1,0 +1,112 @@
+[
+  {
+    "id": "frontend-design",
+    "name": "Frontend Design",
+    "description": "面向有辨识度的前端界面设计与实现，避免千篇一律的模板感。",
+    "install": "将 skill 放入项目 .cursor/skills 或全局 skills 目录。",
+    "usage": "/frontend-design 或在对话中 @ Frontend Design",
+    "category": "Frontend",
+    "problem": "AI 生成的页面容易同质化，缺少品牌与层次。",
+    "scenarios": ["落地页", "营销页", "产品官网", "仪表盘视觉升级"],
+    "bestPractices": ["先定视觉方向再写组件", "限制首屏信息密度", "动效用在层级而不是装饰噪音"]
+  },
+  {
+    "id": "tdd",
+    "name": "TDD",
+    "description": "测试驱动开发流程：先写失败测试，再最小实现，最后重构。",
+    "install": "复制 tdd skill 到可用 skills 路径。",
+    "usage": "实现功能前声明「按 TDD 进行」或调用 /tdd",
+    "category": "Testing",
+    "problem": "AI 直接写实现导致测试后补、覆盖片面。",
+    "scenarios": ["新功能", "Bug 修复", "纯逻辑模块"],
+    "bestPractices": ["红-绿-重构小步前进", "集成测试与单测分层", "不要一次生成过大 diff"]
+  },
+  {
+    "id": "code-review",
+    "name": "Code Review",
+    "description": "按仓库规范与需求规格审查变更，输出可执行的问题清单。",
+    "install": "安装 code-review skill。",
+    "usage": "/code-review 或「审查自某提交以来的改动」",
+    "category": "Code Review",
+    "problem": "人工 Review 成本高，AI 乱评又缺少标准。",
+    "scenarios": ["PR 自检", "合并前检查", "重构验收"],
+    "bestPractices": ["同时看 Standards 与 Spec", "问题要可定位到文件", "区分阻断项与建议项"]
+  },
+  {
+    "id": "diagnosing-bugs",
+    "name": "Diagnosing Bugs",
+    "description": "系统化排查缺陷与性能回退，强调复现与证据。",
+    "install": "安装 diagnosing-bugs skill。",
+    "usage": "描述现象后调用排障 skill，避免直接猜改。",
+    "category": "Architecture",
+    "problem": "一上来就改代码，容易引入新问题。",
+    "scenarios": ["线上异常", "偶现 Bug", "性能变慢"],
+    "bestPractices": ["先复现再假设", "保留日志与最小复现", "一次只验证一个假设"]
+  },
+  {
+    "id": "domain-modeling",
+    "name": "Domain Modeling",
+    "description": "澄清领域语言、边界与关键决策，减少命名与模块混乱。",
+    "install": "安装 domain-modeling skill。",
+    "usage": "新模块开工前先跑领域建模对话。",
+    "category": "Architecture",
+    "problem": "术语不一致导致接口与文档长期漂移。",
+    "scenarios": ["新业务域", "重构前梳理", "跨团队对齐"],
+    "bestPractices": ["先统一名词表", "记录决策与否决项", "模型变更要同步代码边界"]
+  },
+  {
+    "id": "api-design",
+    "name": "API Design",
+    "description": "设计清晰、可演进的模块接口，强调深模块与可测试缝。",
+    "install": "安装相关 codebase-design / interface 类 skill。",
+    "usage": "设计模块对外 API 时启用。",
+    "category": "Backend",
+    "problem": "接口泄漏实现细节，调用方脆弱。",
+    "scenarios": ["服务拆分", "SDK 设计", "内部模块边界"],
+    "bestPractices": ["隐藏复杂度", "错误模型明确", "用示例调用验证易用性"]
+  },
+  {
+    "id": "devops-deploy",
+    "name": "DevOps Deploy",
+    "description": "协助梳理构建、发布与回滚清单，降低上线遗漏。",
+    "install": "配置部署检查类 skill 或 checklist。",
+    "usage": "发版前让 Agent 按清单核对。",
+    "category": "DevOps",
+    "problem": "手动发版步骤散落在多人脑子里。",
+    "scenarios": ["预发验证", "生产发布", "回滚演练"],
+    "bestPractices": ["变更、监控、回滚成套", "密钥不进仓库", "灰度策略写清楚"]
+  },
+  {
+    "id": "sql-helper",
+    "name": "SQL Helper",
+    "description": "协助设计表结构、索引与查询，并解释执行计划风险。",
+    "install": "安装数据库相关 skill。",
+    "usage": "提供现有 schema 与目标查询再提问。",
+    "category": "Database",
+    "problem": "AI 乱写 SQL 导致全表扫描或错误事务边界。",
+    "scenarios": ["慢查询优化", "迁移设计", "报表 SQL"],
+    "bestPractices": ["先看执行计划", "写明数据量级", "迁移要可回滚"]
+  },
+  {
+    "id": "prompt-craft",
+    "name": "Prompt Craft",
+    "description": "把模糊需求改写成结构清晰、可验收的 Prompt。",
+    "install": "使用提示词工程类 skill 或本站 Prompt 库配合。",
+    "usage": "粘贴草稿需求，要求输出结构化 Prompt。",
+    "category": "Frontend",
+    "problem": "Prompt 过短或过散，模型输出不稳定。",
+    "scenarios": ["需求澄清", "代码生成前", "评审清单生成"],
+    "bestPractices": ["角色 + 约束 + 输出格式", "给正反例", "一次只做一个主目标"]
+  },
+  {
+    "id": "mcp-setup",
+    "name": "MCP Setup",
+    "description": "指导配置 MCP Server，把外部工具安全接到 Agent 工作流。",
+    "install": "准备 MCP 配置 skill 与官方文档链接。",
+    "usage": "说明目标系统（GitHub/DB/浏览器）后请求配置步骤。",
+    "category": "DevOps",
+    "problem": "MCP 权限过大或配置错误导致不可用。",
+    "scenarios": ["接入 GitHub", "读日志", "浏览器自动化"],
+    "bestPractices": ["最小权限", "先只读再写入", "在文档中记录鉴权方式"]
+  }
+]
