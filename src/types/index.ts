@@ -20,9 +20,14 @@ export interface Skill {
   install: string
   usage: string
   category: string
+  tier?: string
   problem: string
   scenarios: string[]
   bestPractices: string[]
+  downloadUrl?: string
+  exampleImage?: string
+  exampleDoc?: string
+  recommended?: boolean
 }
 
 export interface Prompt {

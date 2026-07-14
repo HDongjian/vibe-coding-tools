@@ -40,7 +40,14 @@ export function searchAll(query: string): SearchResult[] {
 
   const skillResults: SearchResult[] = skills
     .filter((item) =>
-      match(item.name, item.description, item.category, item.problem, item.usage),
+      match(
+        item.name,
+        item.description,
+        item.category,
+        item.problem,
+        item.usage,
+        item.tier ?? '',
+      ),
     )
     .map((item) => ({
       type: 'skill' as const,

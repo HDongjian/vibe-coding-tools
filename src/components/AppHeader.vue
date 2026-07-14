@@ -151,7 +151,7 @@ function onSearch() {
   gap: 0.5rem;
   margin-left: auto;
   flex: 1;
-  max-width: 360px;
+  max-width: 420px;
 }
 
 .header-actions {

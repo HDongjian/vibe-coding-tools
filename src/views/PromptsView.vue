@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import PromptCard from '@/components/PromptCard.vue'
 import { prompts } from '@/utils/catalog'
+import { downloadByUrl } from '@/utils/download'
 
 const keyword = ref('')
 const category = ref('全部')
@@ -20,13 +21,20 @@ const filtered = computed(() => {
     return hitCategory && hitKeyword
   })
 })
+
+function downloadGuide() {
+  downloadByUrl('/downloads/prompts-guide.md', 'AI软件开发通用词提示词规范.md')
+}
 </script>
 
 <template>
   <div class="page container">
     <div class="page-header">
       <h1>Prompt 提示词库</h1>
-      <p>按场景选用模板，一键复制后即可在各 AI 工具中使用。</p>
+      <p>内容整理自《AI 软件开发通用提示词规范》，可复制使用，也可下载完整文档。</p>
+      <div class="toolbar">
+        <button class="btn btn-ghost" type="button" @click="downloadGuide">下载完整 Prompt 规范</button>
+      </div>
     </div>
 
     <div class="toolbar">

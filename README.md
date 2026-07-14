@@ -30,16 +30,35 @@ npm run preview  # 预览构建产物
 ## 目录结构
 
 ```text
+content/skills/          # Skills 源文件（可重新打包）
+public/downloads/        # 可下载资料（zip / md）
+public/examples/         # 使用案例截图与文档
 src/
-  components/   # 通用 UI 组件
-  data/         # mock JSON 数据
-  layouts/      # 页面布局
-  router/       # 路由
-  stores/       # Pinia（主题等）
-  types/        # TypeScript 类型
-  utils/        # 目录检索与搜索
-  views/        # 页面
+  components/            # 通用 UI 组件
+  data/                  # 站点展示数据（JSON）
+  layouts/
+  router/
+  stores/
+  types/
+  utils/
+  views/
 ```
+
+## 重新打包 Skills
+
+若更新了本地 skills 源（BaiduSyncdisk `skills1`），执行：
+
+```bash
+npm run sync:skills
+```
+
+会同步源文件、生成 `src/data/skills.json`、更新说明文档，并产出：
+
+- `public/downloads/skills/<skill>.zip`
+- `public/downloads/skills-all.zip`
+- `public/skills/<skill>/**/*.md`（详情页预览用）
+- `public/skills/manifest.json`
+- `public/downloads/skills-guide.md`
 
 ## 部署到自有服务器
 
@@ -58,4 +77,4 @@ location / {
 
 ## 说明
 
-当前内容为本地 mock 数据，便于联调页面与搜索。后续可将 `src/data/*.json` 替换为真实数据源。
+站点数据来自本地资料整理（工具链接、Skills 说明、Prompt 规范与案例）。Skills 支持单个/全部 zip 下载；完整规范文档也可在首页与对应列表页下载。
