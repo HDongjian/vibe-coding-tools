@@ -16,12 +16,12 @@ const stats = [
 const resources = [
   {
     title: '全部 Skills 打包',
-    desc: '下载 skills1 精选 Skills 打包',
+    desc: '精选 Skills 打包',
     action: () => downloadByUrl('/downloads/skills-all.zip', 'skills-all.zip'),
   },
   {
     title: 'Skills 说明文档',
-    desc: 'skills1 分类目录与使用说明',
+    desc: '分类目录与使用说明',
     action: () => downloadByUrl('/downloads/skills-guide.md', 'Skills说明文档.md'),
   },
   {
